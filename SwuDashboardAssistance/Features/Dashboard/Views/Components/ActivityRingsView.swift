@@ -1,81 +1,49 @@
 import SwiftUI
 
 public struct ActivityRingsView: View {
-    public let mandatory: Double
-    public let elective: Double
-    public let targetHours: Double = 30.0
+    public let size: CGFloat
+    public let values: [Double] // Expected 3 values for nested rings
     
-    public init(mandatory: Double, elective: Double) {
-        self.mandatory = mandatory
-        self.elective = elective
+    public init(size: CGFloat = 80, values: [Double]) {
+        self.size = size
+        self.values = values
     }
     
     public var body: some View {
-        HStack(spacing: 20) {
-            // Activity Rings
-            HStack(spacing: 16) {
-                // Mandatory Ring
-                VStack {
-                    ZStack {
-                        Circle()
-                            .stroke(SWUTheme.Colors.muted, lineWidth: 8)
-                        Circle()
-                            .trim(from: 0, to: CGFloat(min(mandatory / targetHours, 1.0)))
-                            .stroke(SWUTheme.Colors.primary, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
-                        
-                        Text("\(Int(mandatory))")
-                            .font(.headline.bold())
-                            .foregroundColor(SWUTheme.Colors.foreground)
-                    }
-                    .frame(width: 65, height: 65)
-                    
-                    Text("บังคับ")
-                        .font(.caption)
-                        .foregroundColor(SWUTheme.Colors.mutedForeground)
-                }
-                
-                // Elective Ring
-                VStack {
-                    ZStack {
-                        Circle()
-                            .stroke(SWUTheme.Colors.muted, lineWidth: 8)
-                        Circle()
-                            .trim(from: 0, to: CGFloat(min(elective / targetHours, 1.0)))
-                            .stroke(Color.orange, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
-                        
-                        Text("\(Int(elective))")
-                            .font(.headline.bold())
-                            .foregroundColor(SWUTheme.Colors.foreground)
-                    }
-                    .frame(width: 65, height: 65)
-                    
-                    Text("เลือก")
-                        .font(.caption)
-                        .foregroundColor(SWUTheme.Colors.mutedForeground)
-                }
+        ZStack {
+            // Background circles
+            ForEach(0..<values.count, id: \.self) { index in
+                Circle()
+                    .stroke(ringColor(for: index).opacity(0.15), lineWidth: size * 0.1)
+                    .frame(width: ringSize(for: index), height: ringSize(for: index))
             }
             
-            // Text Details
-            VStack(alignment: .leading, spacing: 6) {
-                Text("กิจกรรมบัวศรี")
-                    .font(.headline)
-                    .foregroundColor(SWUTheme.Colors.foreground)
-                
-                if mandatory >= targetHours {
-                    Text("🎉 ครบถ้วนแล้ว!")
-                        .font(.caption)
-                        .foregroundColor(.green)
-                } else {
-                    Text("คุณต้องเก็บอีก \(Int(targetHours - mandatory)) ชม. สำหรับชั่วโมงบังคับก่อนยื่นจบ")
-                        .font(.caption)
-                        .foregroundColor(SWUTheme.Colors.mutedForeground)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+            // Progress circles
+            ForEach(0..<values.count, id: \.self) { index in
+                Circle()
+                    .trim(from: 0, to: CGFloat(values[index]))
+                    .stroke(
+                        ringColor(for: index),
+                        style: StrokeStyle(lineWidth: size * 0.1, lineCap: .round)
+                    )
+                    .frame(width: ringSize(for: index), height: ringSize(for: index))
+                    .rotationEffect(.degrees(-90))
             }
-            Spacer(minLength: 0)
         }
-        .cardStyle()
+        .frame(width: size, height: size)
+    }
+    
+    private func ringSize(for index: Int) -> CGFloat {
+        // Each inner ring is smaller
+        let reduction = size * 0.25
+        return size - (reduction * CGFloat(index))
+    }
+    
+    private func ringColor(for index: Int) -> Color {
+        let colors = [SWUTheme.Colors.primary, SWUTheme.Colors.amber, SWUTheme.Colors.emerald]
+        if index < colors.count {
+            return colors[index]
+        }
+        return SWUTheme.Colors.primary
     }
 }

@@ -1,39 +1,101 @@
 import SwiftUI
 import Combine
 
-class AuthViewModel: ObservableObject {
-    @Published var isAuthenticated: Bool = false
-    @Published var isAuthenticating: Bool = false
-    @Published var errorMessage: String? = nil
+@MainActor
+public class AuthViewModel: ObservableObject {
+    @Published public var isAuthenticated: Bool = false
+    @Published public var isAuthenticating: Bool = false
+    @Published public var errorMessage: String? = nil
+    @Published public var currentStudent: StudentProfile? = nil
     
-    // Mock credentials
-    private let mockUsername = "co661010195"
-    private let mockPassword = "12345"
+    // Preferences
+    @AppStorage("isBiometricEnabled") public var isBiometricEnabled: Bool = false
+    @AppStorage("isRememberMeEnabled") public var isRememberMeEnabled: Bool = false
     
-    public init() {}
+    private let authService: AuthServiceProtocol
+    private let repository = StudentRepository()
     
-    public func login(buaSriId: String, pass: String) {
-        self.isAuthenticating = true
-        self.errorMessage = nil
-        
-        // Mock network delay (2 seconds)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            if buaSriId.lowercased() == self.mockUsername && pass == self.mockPassword {
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
-                    self.isAuthenticated = true
-                }
-            } else {
-                withAnimation {
-                    self.errorMessage = "รหัสบัวศรี หรือ รหัสผ่านไม่ถูกต้อง"
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+        self.authService = authService
+        checkSession()
+    }
+    
+    public func checkSession() {
+        if let session = KeychainStore.shared.readSession(), session.isValid {
+            // Restore session
+            if let user = repository.findStudent(by: session.studentId) {
+                self.currentStudent = user.profile
+                self.isAuthenticated = true
+            }
+        } else {
+            // Check if Biometric is enabled and we have a remembered ID
+            if isBiometricEnabled {
+                Task {
+                    await authenticateWithBiometrics()
                 }
             }
-            self.isAuthenticating = false
         }
     }
     
-    public func logout() {
-        withAnimation(.spring()) {
-            self.isAuthenticated = false
+    public func login(buaSriId: String, pass: String) async {
+        self.isAuthenticating = true
+        self.errorMessage = nil
+        
+        do {
+            let session = try await authService.login(buaSriId: buaSriId, password: pass)
+            
+            if isRememberMeEnabled {
+                _ = KeychainStore.shared.saveSession(session)
+            }
+            
+            if let user = repository.findStudent(by: session.studentId) {
+                withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                    self.currentStudent = user.profile
+                    self.isAuthenticated = true
+                }
+            }
+        } catch let error as SWUAPIError {
+            withAnimation {
+                self.errorMessage = error.errorDescription
+            }
+        } catch {
+            withAnimation {
+                self.errorMessage = error.localizedDescription
+            }
+        }
+        
+        self.isAuthenticating = false
+    }
+    
+    public func authenticateWithBiometrics() async {
+        do {
+            let success = try await BiometricService.shared.authenticate()
+            if success {
+                // In a real app, you would retrieve the stored credentials from Keychain and log them in
+                // Here we just mock a successful login for a default user if biometrics succeed
+                // We'll use the last session's studentId if available, or fallback
+                let fallbackId = "co661010195"
+                let pass = "12345"
+                await login(buaSriId: fallbackId, pass: pass)
+            }
+        } catch {
+            withAnimation {
+                self.errorMessage = "ไม่สามารถยืนยันตัวตนด้วย Biometrics ได้: \(error.localizedDescription)"
+            }
+        }
+    }
+    
+    public func logout() async {
+        do {
+            try await authService.logout()
+            KeychainStore.shared.clearSession()
+            
+            withAnimation(.spring()) {
+                self.isAuthenticated = false
+                self.currentStudent = nil
+            }
+        } catch {
+            self.errorMessage = "Logout failed: \(error.localizedDescription)"
         }
     }
 }

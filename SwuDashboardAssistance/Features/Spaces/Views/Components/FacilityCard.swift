@@ -1,4 +1,5 @@
 import SwiftUI
+import MapKit
 
 public struct FacilityCard: View {
     public let facility: Facility
@@ -47,16 +48,17 @@ public struct FacilityCard: View {
                 }
                 Spacer()
                 
-                Button(action: {
-                    // Mock booking action
-                }) {
-                    Text("Book Space")
-                        .font(.caption.bold())
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 8)
-                        .background(SWUTheme.Colors.primary)
-                        .foregroundColor(.white)
-                        .cornerRadius(20)
+                // Only show badge here instead of buttons
+                HStack(spacing: 6) {
+                    if facility.isBookable {
+                        Text("จองได้")
+                            .font(.system(size: 11, weight: .bold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(SWUTheme.Colors.primary.opacity(0.1))
+                            .foregroundColor(SWUTheme.Colors.primary)
+                            .cornerRadius(10)
+                    }
                 }
             }
         }

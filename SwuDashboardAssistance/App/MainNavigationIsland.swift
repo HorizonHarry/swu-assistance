@@ -78,6 +78,15 @@ public struct MainNavigationIsland: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 10)
         }
+        .onReceive(NotificationCenter.default.publisher(for: .swuDeepLink)) { notification in
+            if let userInfo = notification.userInfo, let kind = userInfo["kind"] as? String {
+                if kind == "booking" {
+                    selectedTab = .identity
+                } else if kind == "class" {
+                    selectedTab = .dashboard
+                }
+            }
+        }
     }
 }
 
