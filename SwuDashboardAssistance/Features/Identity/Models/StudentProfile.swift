@@ -1,6 +1,6 @@
 import Foundation
 
-public struct StudentProfile {
+public struct StudentProfile: Codable {
     public let studentId: String
     public let name: String
     public let faculty: String
@@ -9,6 +9,17 @@ public struct StudentProfile {
     public let gpa: Double
     public let creditsEarned: Int
     public let creditsRequired: Int
+    
+    enum CodingKeys: String, CodingKey {
+        case studentId = "student_id"
+        case name
+        case faculty
+        case major
+        case year
+        case gpa
+        case creditsEarned = "credits_earned"
+        case creditsRequired = "credits_required"
+    }
     
     public init(studentId: String, name: String, faculty: String, major: String, year: String = "3", gpa: Double = 3.50, creditsEarned: Int = 90, creditsRequired: Int = 135) {
         self.studentId = studentId

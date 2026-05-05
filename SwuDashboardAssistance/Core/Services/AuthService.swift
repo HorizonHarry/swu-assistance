@@ -8,35 +8,55 @@ public protocol AuthServiceProtocol {
 }
 
 public class MockAuthService: AuthServiceProtocol {
-    private let repository = StudentRepository()
+    private let studentRepository = StudentRepository()
+    private let professorRepository = ProfessorRepository()
     
     public init() {}
     
     public func login(buaSriId: String, password: String) async throws -> AuthSession {
-        // Regex validate basic pattern ^(co|ip|sc|ba|hm|en|me)\d{9}$
-        let pattern = "^(co|ip|sc|ba|hm|en|me)\\d{9}$"
-        let range = NSRange(location: 0, length: buaSriId.utf16.count)
-        let regex = try! NSRegularExpression(pattern: pattern, options: .caseInsensitive)
+        // Regex validate basic pattern ^(co|ip|sc|ba|hm|en|me)\d{9}$ or pf\d{9}
+        let isProfessor = buaSriId.lowercased().hasPrefix("pf")
         
-        if regex.firstMatch(in: buaSriId, options: [], range: range) == nil {
-            throw SWUAPIError.unknown("รูปแบบรหัสนิสิตไม่ถูกต้อง")
+        if !isProfessor {
+            let pattern = "^(co|ip|sc|ba|hm|en|me)\\d{9}$"
+            let range = NSRange(location: 0, length: buaSriId.utf16.count)
+            let regex = try! NSRegularExpression(pattern: pattern, options: .caseInsensitive)
+            
+            if regex.firstMatch(in: buaSriId, options: [], range: range) == nil {
+                throw SWUAPIError.unknown("รูปแบบรหัสนิสิตไม่ถูกต้อง")
+            }
         }
         
         // Network delay
         try await Task.sleep(nanoseconds: 800_000_000)
         
         // Verify via repository
-        if let user = repository.findStudent(by: buaSriId), user.password == password {
-            // Generate a token
-            let session = AuthSession(
-                accessToken: "mock_access_token_\(UUID().uuidString)",
-                refreshToken: "mock_refresh_token_\(UUID().uuidString)",
-                expiresAt: Date().addingTimeInterval(3600), // 1 hour
-                studentId: buaSriId
-            )
-            return session
+        if isProfessor {
+            if let user = try? await professorRepository.findProfessor(by: buaSriId), user.password == password {
+                let session = AuthSession(
+                    accessToken: "mock_access_token_\(UUID().uuidString)",
+                    refreshToken: "mock_refresh_token_\(UUID().uuidString)",
+                    expiresAt: Date().addingTimeInterval(3600), // 1 hour
+                    userId: buaSriId,
+                    role: .professor
+                )
+                return session
+            } else {
+                throw SWUAPIError.unauthorized
+            }
         } else {
-            throw SWUAPIError.unauthorized
+            if let user = try? await studentRepository.findStudent(by: buaSriId), user.password == password {
+                let session = AuthSession(
+                    accessToken: "mock_access_token_\(UUID().uuidString)",
+                    refreshToken: "mock_refresh_token_\(UUID().uuidString)",
+                    expiresAt: Date().addingTimeInterval(3600), // 1 hour
+                    userId: buaSriId,
+                    role: .student
+                )
+                return session
+            } else {
+                throw SWUAPIError.unauthorized
+            }
         }
     }
     
@@ -47,7 +67,8 @@ public class MockAuthService: AuthServiceProtocol {
             accessToken: "mock_access_token_\(UUID().uuidString)",
             refreshToken: session.refreshToken,
             expiresAt: Date().addingTimeInterval(3600),
-            studentId: session.studentId
+            userId: session.userId,
+            role: session.role
         )
         return newSession
     }

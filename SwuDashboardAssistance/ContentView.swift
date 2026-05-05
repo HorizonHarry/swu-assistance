@@ -7,8 +7,15 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             if authViewModel.isAuthenticated {
-                MainNavigationIsland()
-                    .transition(.asymmetric(insertion: .opacity.combined(with: .scale(scale: 0.95)), removal: .opacity))
+                Group {
+                    if authViewModel.userRole == .professor {
+                        ProfessorNavigationIsland()
+                            .transition(.asymmetric(insertion: .opacity.combined(with: .scale(scale: 0.95)), removal: .opacity))
+                    } else {
+                        MainNavigationIsland()
+                            .transition(.asymmetric(insertion: .opacity.combined(with: .scale(scale: 0.95)), removal: .opacity))
+                    }
+                }
                     .onAppear {
                         Task {
                             let center = UNUserNotificationCenter.current()

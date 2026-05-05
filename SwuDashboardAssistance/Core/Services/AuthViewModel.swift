@@ -7,13 +7,16 @@ public class AuthViewModel: ObservableObject {
     @Published public var isAuthenticating: Bool = false
     @Published public var errorMessage: String? = nil
     @Published public var currentStudent: StudentProfile? = nil
+    @Published public var currentProfessor: ProfessorProfile? = nil
+    @Published public var userRole: UserRole = .student
     
     // Preferences
     @AppStorage("isBiometricEnabled") public var isBiometricEnabled: Bool = false
     @AppStorage("isRememberMeEnabled") public var isRememberMeEnabled: Bool = false
     
     private let authService: AuthServiceProtocol
-    private let repository = StudentRepository()
+    private let studentRepository = StudentRepository()
+    private let professorRepository = ProfessorRepository()
     
     public init(authService: AuthServiceProtocol = MockAuthService()) {
         self.authService = authService
@@ -23,9 +26,24 @@ public class AuthViewModel: ObservableObject {
     public func checkSession() {
         if let session = KeychainStore.shared.readSession(), session.isValid {
             // Restore session
-            if let user = repository.findStudent(by: session.studentId) {
-                self.currentStudent = user.profile
-                self.isAuthenticated = true
+            Task {
+                if session.role == .professor {
+                    if let user = try? await professorRepository.findProfessor(by: session.userId) {
+                        await MainActor.run {
+                            self.currentProfessor = user.profile
+                            self.userRole = .professor
+                            self.isAuthenticated = true
+                        }
+                    }
+                } else {
+                    if let user = try? await studentRepository.findStudent(by: session.userId) {
+                        await MainActor.run {
+                            self.currentStudent = user.profile
+                            self.userRole = .student
+                            self.isAuthenticated = true
+                        }
+                    }
+                }
             }
         } else {
             // Check if Biometric is enabled and we have a remembered ID
@@ -48,12 +66,24 @@ public class AuthViewModel: ObservableObject {
                 _ = KeychainStore.shared.saveSession(session)
             }
             
-            if let user = repository.findStudent(by: session.studentId) {
-                withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
-                    self.currentStudent = user.profile
-                    self.isAuthenticated = true
+            if session.role == .professor {
+                if let user = try? await professorRepository.findProfessor(by: session.userId) {
+                    withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                        self.currentProfessor = user.profile
+                        self.userRole = .professor
+                        self.isAuthenticated = true
+                    }
+                }
+            } else {
+                if let user = try? await studentRepository.findStudent(by: session.userId) {
+                    withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                        self.currentStudent = user.profile
+                        self.userRole = .student
+                        self.isAuthenticated = true
+                    }
                 }
             }
+
         } catch let error as SWUAPIError {
             withAnimation {
                 self.errorMessage = error.errorDescription
@@ -93,6 +123,7 @@ public class AuthViewModel: ObservableObject {
             withAnimation(.spring()) {
                 self.isAuthenticated = false
                 self.currentStudent = nil
+                self.currentProfessor = nil
             }
         } catch {
             self.errorMessage = "Logout failed: \(error.localizedDescription)"

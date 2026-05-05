@@ -4,13 +4,15 @@ public struct AuthSession: Codable, Equatable {
     public let accessToken: String
     public let refreshToken: String
     public let expiresAt: Date
-    public let studentId: String
+    public let userId: String
+    public let role: UserRole
     
-    public init(accessToken: String, refreshToken: String, expiresAt: Date, studentId: String) {
+    public init(accessToken: String, refreshToken: String, expiresAt: Date, userId: String, role: UserRole) {
         self.accessToken = accessToken
         self.refreshToken = refreshToken
         self.expiresAt = expiresAt
-        self.studentId = studentId
+        self.userId = userId
+        self.role = role
     }
     
     public var isValid: Bool {

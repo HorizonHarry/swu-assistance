@@ -125,7 +125,7 @@ public class MockDataStore: SWUDataServiceProtocol {
 
     public func fetchStudentProfile(studentId: String) async throws -> StudentProfile {
         try await simulateNetwork()
-        if let student = StudentRepository().findStudent(by: studentId) {
+        if let student = try? await StudentRepository().findStudent(by: studentId) {
             return student.profile
         }
         return StudentProfile(studentId: studentId, name: "Student", faculty: "COSCI", major: "IDM")

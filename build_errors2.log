@@ -1,0 +1,628 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -scheme SwuDashboardAssistance -destination "platform=iOS Simulator,id=6F377F73-9E0E-4887-93E7-4D7652217185"
+
+2026-05-05 18:57:23.667 xcodebuild[4550:41110] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'SwuDashboardAssistance' in project 'SwuDashboardAssistance' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 2080961fef152cabac73ae3f5c06333e
+Build description path: /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/XCBuildData/2080961fef152cabac73ae3f5c06333e.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache
+
+ProcessInfoPlistFile /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Info.plist /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/empty-SwuDashboardAssistance.plist (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-infoPlistUtility /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/empty-SwuDashboardAssistance.plist -producttype com.apple.product-type.application -genpkginfo /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/assetcatalog_generated_info.plist -o /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Info.plist
+
+SwiftDriver SwuDashboardAssistance normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwuDashboardAssistance -Onone -enforce-exclusivity\=checked @/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -F /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_const_extract_protocols.json -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-generated-files.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-own-target-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-all-target-headers.hmap -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-project-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources-normal/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-Swift.h -working-directory /Users/phasitmaliphan/swu-assistance/swu-assistance -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ StudentRepository.swift,\ SWUAPIError.swift,\ SWUDataServiceProtocol.swift,\ KeychainStore.swift,\ AuthService.swift,\ AuthViewModel.swift,\ MockDataStore.swift,\ NotificationDelegate.swift,\ NotificationScheduler.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Repositories/StudentRepository.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Protocols/SWUAPIError.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Protocols/SWUDataServiceProtocol.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Storage/KeychainStore.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/NotificationDelegate.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/NotificationScheduler.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Repositories/StudentRepository.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Protocols/SWUAPIError.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Protocols/SWUDataServiceProtocol.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/Storage/KeychainStore.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/NotificationDelegate.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/NotificationScheduler.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ AppStubs.swift,\ MainNavigationIsland.swift,\ ErrorStateView.swift,\ PrimaryButton.swift,\ StatusBadge.swift,\ ToastCenter.swift,\ AmbientBackground.swift,\ Colors.swift,\ Modifiers.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/App/AppStubs.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/App/MainNavigationIsland.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/ErrorStateView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/PrimaryButton.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/StatusBadge.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/ToastCenter.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/AmbientBackground.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Colors.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Modifiers.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/App/AppStubs.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/App/MainNavigationIsland.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/ErrorStateView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/PrimaryButton.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/StatusBadge.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Components/ToastCenter.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/AmbientBackground.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Colors.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/DesignSystem/Modifiers.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ AuthSession.swift,\ LoginView.swift,\ Announcement.swift,\ AppNotification.swift,\ DailyScheduleItem.swift,\ DashboardOpportunityCarouselItem.swift,\ UserStat.swift,\ DashboardViewModel.swift,\ AcademicMetricsView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Auth/Models/AuthSession.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Auth/Views/LoginView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/Announcement.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/AppNotification.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/DailyScheduleItem.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/DashboardOpportunityCarouselItem.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/UserStat.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/ViewModels/DashboardViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/AcademicMetricsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Auth/Models/AuthSession.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Auth/Views/LoginView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/Announcement.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/AppNotification.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/DailyScheduleItem.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/DashboardOpportunityCarouselItem.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Models/UserStat.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/ViewModels/DashboardViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/ViewModels/DashboardViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/AcademicMetricsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ ActivityRingsView.swift,\ CampusAccessCalendarView.swift,\ DailyScheduleCard.swift,\ HeroNowCard.swift,\ HeroROICard.swift,\ MetricChipsView.swift,\ OpportunityBanner.swift,\ OpportunityCarouselCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/ActivityRingsView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/CampusAccessCalendarView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/DailyScheduleCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/HeroNowCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/HeroROICard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/MetricChipsView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/OpportunityBanner.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/OpportunityCarouselCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/ActivityRingsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/CampusAccessCalendarView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/DailyScheduleCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/HeroNowCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/HeroROICard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/MetricChipsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/OpportunityBanner.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/OpportunityCarouselCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SwuDashboardAssistance (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+EmitSwiftModule normal arm64 (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/ViewModels/DashboardViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/ViewModels/NotificationsViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/ViewModels/IdentityViewModel.swift:17:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/ViewModels/OpportunitiesViewModel.swift:67:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/ViewModels/SpacesViewModel.swift:72:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 Compiling\ StatTileGrid.swift,\ TuitionROICard.swift,\ V1ScheduleView.swift,\ WeekBarsCard.swift,\ DashboardView.swift,\ StudentProfile.swift,\ IdentityViewModel.swift,\ ApplicationRowView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/StatTileGrid.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/TuitionROICard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/V1ScheduleView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/WeekBarsCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/DashboardView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Models/StudentProfile.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/ViewModels/IdentityViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/ApplicationRowView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/StatTileGrid.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/TuitionROICard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/V1ScheduleView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/Components/WeekBarsCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/Views/DashboardView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Dashboard/ViewModels/DashboardViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/ViewModels/NotificationsViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Models/StudentProfile.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/ViewModels/IdentityViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/ViewModels/IdentityViewModel.swift:17:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/ApplicationRowView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ BookingRowView.swift,\ StudentCardView.swift,\ StudentQRCodeView.swift,\ IdentityView.swift,\ SettingsView.swift,\ NotificationsViewModel.swift,\ NotificationsView.swift,\ Application.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/BookingRowView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/StudentCardView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/StudentQRCodeView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/IdentityView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/SettingsView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/ViewModels/NotificationsViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/Views/NotificationsView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Models/Application.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/BookingRowView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/StudentCardView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/Components/StudentQRCodeView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/IdentityView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/ViewModels/IdentityViewModel.swift:17:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/IdentityView.swift:96:14: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+            .onChange(of: selectedItem) { newItem in
+             ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/SettingsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Identity/Views/SettingsView.swift:100:10: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+        .onChange(of: isNotificationsEnabled) { newValue in
+         ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/ViewModels/NotificationsViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/ViewModels/NotificationsViewModel.swift:16:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Notifications/Views/NotificationsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Models/Application.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ Opportunity.swift,\ OpportunitiesViewModel.swift,\ OpportunityCard.swift,\ OpportunitiesFilterSheet.swift,\ OpportunitiesView.swift,\ OpportunityDetailView.swift,\ Booking.swift,\ Facility.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Models/Opportunity.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/ViewModels/OpportunitiesViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/Components/OpportunityCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunitiesFilterSheet.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunitiesView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunityDetailView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Models/Booking.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Models/Facility.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Models/Opportunity.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/ViewModels/OpportunitiesViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/ViewModels/OpportunitiesViewModel.swift:67:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/Components/OpportunityCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunitiesFilterSheet.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunitiesView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Opportunities/Views/OpportunityDetailView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Models/Booking.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Models/Facility.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 Compiling\ SpacesViewModel.swift,\ FacilityCard.swift,\ FacilityDetailView.swift,\ SpacesFilterSheet.swift,\ SpacesView.swift,\ ContentView.swift,\ SwuDashboardAssistanceApp.swift,\ GeneratedAssetSymbols.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/ViewModels/SpacesViewModel.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/Components/FacilityCard.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/FacilityDetailView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/SpacesFilterSheet.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/SpacesView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/ContentView.swift /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/SwuDashboardAssistanceApp.swift /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/ViewModels/SpacesViewModel.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/ViewModels/SpacesViewModel.swift:72:55: warning: call to main actor-isolated initializer 'init(failureRate:)' in a synchronous nonisolated context
+    public init(dataService: SWUDataServiceProtocol = MockDataStore()) {
+                                                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: calls to initializer 'init(failureRate:)' from outside of its actor context are implicitly asynchronous
+    public init(failureRate: Double = 0.05) {
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/MockDataStore.swift:17:12: note: main actor isolation inferred from conformance to protocol 'SWUDataServiceProtocol'
+    public init(failureRate: Double = 0.05) {
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/Components/FacilityCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/FacilityDetailView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/FacilityDetailView.swift:212:25: warning: 'MKPlacemark' was deprecated in iOS 26.0: Use MKMapItem's location, address and addressRepresentations properties instead. Use MKAddressRepresentations for formatted address strings for MapKit provided MKMapItems
+        let placemark = MKPlacemark(coordinate: coordinate)
+                        ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/FacilityDetailView.swift:213:23: warning: 'init(placemark:)' was deprecated in iOS 26.0: Use init(location:address:)
+        let mapItem = MKMapItem(placemark: placemark)
+                      ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/FacilityDetailView.swift:284:26: warning: 'onChange(of:perform:)' was deprecated in iOS 17.0: Use `onChange` with a two or zero parameter action closure instead.
+                        .onChange(of: selectedDate) { _ in
+                         ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/SpacesFilterSheet.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Features/Spaces/Views/SpacesView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/ContentView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthViewModel.swift:18:52: warning: call to main actor-isolated initializer 'init()' in a synchronous nonisolated context
+    public init(authService: AuthServiceProtocol = MockAuthService()) {
+                                                   ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: calls to initializer 'init()' from outside of its actor context are implicitly asynchronous
+    public init() {}
+           ^
+/Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/Core/Services/AuthService.swift:13:12: note: main actor isolation inferred from conformance to protocol 'AuthServiceProtocol'
+    public init() {}
+           ^
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/swu-assistance/swu-assistance/SwuDashboardAssistance/SwuDashboardAssistanceApp.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftCompile normal arm64 /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SwuDashboardAssistance (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriver\ Compilation\ Requirements SwuDashboardAssistance normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwuDashboardAssistance -Onone -enforce-exclusivity\=checked @/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -F /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_const_extract_protocols.json -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-generated-files.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-own-target-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-all-target-headers.hmap -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-project-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources-normal/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-Swift.h -working-directory /Users/phasitmaliphan/swu-assistance/swu-assistance -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling StudentRepository.swift, SWUAPIError.swift, SWUDataServiceProtocol.swift, KeychainStore.swift, AuthService.swift, AuthViewModel.swift, MockDataStore.swift, NotificationDelegate.swift, NotificationScheduler.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftMergeGeneratedHeaders /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/SwuDashboardAssistance-Swift.h /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-Swift.h (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-swiftHeaderTool -arch arm64 /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-Swift.h -o /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/SwuDashboardAssistance-Swift.h
+
+Copy /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftdoc (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftdoc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.abi.json (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.abi.json /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftsourceinfo (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftsourceinfo /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling AuthSession.swift, LoginView.swift, Announcement.swift, AppNotification.swift, DailyScheduleItem.swift, DashboardOpportunityCarouselItem.swift, UserStat.swift, DashboardViewModel.swift, AcademicMetricsView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppStubs.swift, MainNavigationIsland.swift, ErrorStateView.swift, PrimaryButton.swift, StatusBadge.swift, ToastCenter.swift, AmbientBackground.swift, Colors.swift, Modifiers.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ActivityRingsView.swift, CampusAccessCalendarView.swift, DailyScheduleCard.swift, HeroNowCard.swift, HeroROICard.swift, MetricChipsView.swift, OpportunityBanner.swift, OpportunityCarouselCard.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Opportunity.swift, OpportunitiesViewModel.swift, OpportunityCard.swift, OpportunitiesFilterSheet.swift, OpportunitiesView.swift, OpportunityDetailView.swift, Booking.swift, Facility.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling StatTileGrid.swift, TuitionROICard.swift, V1ScheduleView.swift, WeekBarsCard.swift, DashboardView.swift, StudentProfile.swift, IdentityViewModel.swift, ApplicationRowView.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BookingRowView.swift, StudentCardView.swift, StudentQRCodeView.swift, IdentityView.swift, SettingsView.swift, NotificationsViewModel.swift, NotificationsView.swift, Application.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SpacesViewModel.swift, FacilityCard.swift, FacilityDetailView.swift, SpacesFilterSheet.swift, SpacesView.swift, ContentView.swift, SwuDashboardAssistanceApp.swift, GeneratedAssetSymbols.swift (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+SwiftDriver\ Compilation SwuDashboardAssistance normal arm64 com.apple.xcode.tools.swift.compiler (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SwuDashboardAssistance -Onone -enforce-exclusivity\=checked @/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.SwiftFileList -DDEBUG -default-isolation\=MainActor -enable-bare-slash-regex -enable-upcoming-feature DisableOutwardActorInference -enable-upcoming-feature InferSendableFromCaptures -enable-upcoming-feature GlobalActorIsolatedTypesUsability -enable-upcoming-feature MemberImportVisibility -enable-upcoming-feature InferIsolatedConformances -enable-upcoming-feature NonisolatedNonsendingByDefault -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios26.2-simulator -g -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -F /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -emit-localized-strings -emit-localized-strings-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64 -c -j8 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.2-23C53-7d00a8b37fbd7999ea79df8ebc024bf0.sdkstatcache -output-file-map /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_const_extract_protocols.json -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-generated-files.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-own-target-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-all-target-headers.hmap -Xcc -iquote -Xcc /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-project-headers.hmap -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources-normal/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources/arm64 -Xcc -I/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-Swift.h -working-directory /Users/phasitmaliphan/swu-assistance/swu-assistance -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib normal (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.2-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -F/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -filelist /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.LinkFileList -install_name @rpath/SwuDashboardAssistance.debug.dylib -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.swiftmodule @/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-ExecutorLinkFileList-normal-arm64.txt (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    construct-stub-executor-link-file-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+
+Ld /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance normal (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios26.2-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -F/Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance.app-Simulated.xcent.der /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance
+
+CopySwiftLibs /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib --scan-folder /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Frameworks --scan-folder /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/PlugIns --scan-folder /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SystemExtensions --scan-folder /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name SwuDashboardAssistance --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C52 --platform-family iOS --deployment-target 26.2 --bundle-identifier me.SwuDashboardAssistance --output /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app --target-triple arm64-apple-ios26.2-simulator --binary-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance --dependency-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance_dependency_info.dat --stringsdata-file /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.SwiftFileList --metadata-file-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance.DependencyMetadataFileList --static-metadata-file-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance.DependencyStaticMetadataFileList --swift-const-vals-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/Objects-normal/arm64/SwuDashboardAssistance.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-05-05 18:57:29.620 appintentsmetadataprocessor[4590:41442] Starting appintentsmetadataprocessor export
+2026-05-05 18:57:29.624 appintentsmetadataprocessor[4590:41442] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Info.plist --temp-dir-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/ssu --bundle-id me.SwuDashboardAssistance --product-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app --extracted-metadata-path /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/Metadata.appintents --metadata-file-list /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Intermediates.noindex/SwuDashboardAssistance.build/Debug-iphonesimulator/SwuDashboardAssistance.build/SwuDashboardAssistance.DependencyMetadataFileList --archive-ssu-assets
+2026-05-05 18:57:29.645 appintentsnltrainingprocessor[4591:41445] Parsing options for appintentsnltrainingprocessor
+2026-05-05 18:57:29.645 appintentsnltrainingprocessor[4591:41445] No AppShortcuts found - Skipping.
+
+CodeSign /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/SwuDashboardAssistance.debug.dylib
+
+CodeSign /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/__preview.dylib (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app/__preview.dylib
+
+CodeSign /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app
+
+RegisterExecutionPolicyException /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-RegisterExecutionPolicyException /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app
+
+Validate /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    builtin-validationUtility /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app (in target 'SwuDashboardAssistance' from project 'SwuDashboardAssistance')
+    cd /Users/phasitmaliphan/swu-assistance/swu-assistance
+    /usr/bin/touch -c /Users/phasitmaliphan/Library/Developer/Xcode/DerivedData/SwuDashboardAssistance-akplkcqdpmgamyfzevkmcgsnizpe/Build/Products/Debug-iphonesimulator/SwuDashboardAssistance.app
+
+** BUILD SUCCEEDED **
+

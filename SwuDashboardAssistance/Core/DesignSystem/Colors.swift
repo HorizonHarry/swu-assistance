@@ -36,6 +36,26 @@ public struct SWUTheme {
         public static let success = Color(hex: "#10B981") // Emerald
         public static let warning = Color(hex: "#F59E0B") // Amber
         public static let info = Color(hex: "#3B82F6") // Blue
+        
+        // Professor Mode Specific Colors
+        public struct Professor {
+            public static let primaryBlue = Color(hex: "#3B5BDB")
+            public static let darkNavy = Color(hex: "#1B2A6B")
+            public static let pageBackground = Color.dynamic(light: "#F0F4FF", dark: "#0A0D1F")
+            public static let cardBackground = Color.dynamic(light: "#FFFFFF", dark: "#121A3B")
+            public static let cardAccent = Color.dynamic(light: "#EBF1FF", dark: "#1B2A6B")
+            public static let cardBorder = Color.dynamic(light: "#D4DCF7", dark: "#273775")
+            public static let tintedBorder = Color.dynamic(light: "#C2D0F8", dark: "#3B5BDB")
+            
+            public static let textPrimary = Color.dynamic(light: "#1B2A6B", dark: "#EBF1FF")
+            public static let textSecondary = Color.dynamic(light: "#6B7CB5", dark: "#93B8FF")
+            public static let textOnBlueLight = Color(hex: "#EBF1FF")
+            public static let textOnBlueMuted = Color(hex: "#93B8FF")
+            public static let textOnBlueSubtle = Color(hex: "#C2D0F8")
+            
+            public static let secondarySubject = Color(hex: "#7C3AED")
+            public static let secondaryBadgeBg = Color.dynamic(light: "#F0EBFF", dark: "#2F195F")
+        }
     }
 
     public struct Layout {
