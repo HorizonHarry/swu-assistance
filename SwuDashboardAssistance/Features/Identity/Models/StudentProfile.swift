@@ -1,6 +1,8 @@
 import Foundation
 
-public struct StudentProfile: Codable {
+public struct StudentProfile: Codable, Identifiable {
+    public var id: String { studentId }
+
     public let studentId: String
     public let name: String
     public let faculty: String

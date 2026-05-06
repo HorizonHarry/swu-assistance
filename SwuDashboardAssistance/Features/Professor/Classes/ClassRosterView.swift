@@ -5,23 +5,18 @@ public struct ClassRosterView: View {
     @State private var searchText = ""
     @State private var showBroadcastSheet = false
     @State private var broadcastMessage = ""
-    
-    // Mock roster
-    let students = [
-        StudentProfile(studentId: "co661010101", name: "Somchai Jai-dee", faculty: "COSCI", major: "Interactive Design"),
-        StudentProfile(studentId: "co661010102", name: "Somsri Rak-เรียน", faculty: "COSCI", major: "Interactive Design"),
-        StudentProfile(studentId: "co661010103", name: "Mana Manee", faculty: "COSCI", major: "Interactive Design")
-    ]
+    @StateObject private var viewModel: ClassRosterViewModel
     
     public init(course: CourseSession) {
         self.course = course
+        _viewModel = StateObject(wrappedValue: ClassRosterViewModel(courseId: course.id))
     }
     
     var filteredStudents: [StudentProfile] {
         if searchText.isEmpty {
-            return students
+            return viewModel.students
         } else {
-            return students.filter { $0.name.localizedCaseInsensitiveContains(searchText) || $0.studentId.localizedCaseInsensitiveContains(searchText) }
+            return viewModel.students.filter { $0.name.localizedCaseInsensitiveContains(searchText) || $0.studentId.localizedCaseInsensitiveContains(searchText) }
         }
     }
     
@@ -50,30 +45,65 @@ public struct ClassRosterView: View {
             Divider()
             
             // Student List
-            List {
-                ForEach(filteredStudents, id: \.studentId) { student in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(student.name)
-                                .font(SWUTheme.Typography.headline)
-                                .foregroundColor(SWUTheme.Colors.Professor.textPrimary)
-                            Text(student.studentId)
-                                .font(SWUTheme.Typography.caption)
-                                .foregroundColor(SWUTheme.Colors.Professor.textSecondary)
-                        }
-                        Spacer()
-                        // Status or something
-                        Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(SWUTheme.Colors.success)
-                    }
-                    .padding(.vertical, 4)
+            if viewModel.isLoading {
+                VStack {
+                    Spacer()
+                    ProgressView("กำลังโหลดรายชื่อ...")
+                    Spacer()
                 }
+            } else if viewModel.students.isEmpty {
+                VStack(spacing: 12) {
+                    Spacer()
+                    Image(systemName: "person.2.slash")
+                        .font(.system(size: 40))
+                        .foregroundColor(.secondary)
+                    Text("ไม่มีนิสิตลงทะเบียนในวิชานี้")
+                        .font(SWUTheme.Typography.headline)
+                        .foregroundColor(.secondary)
+                    Spacer()
+                }
+            } else {
+                List {
+                    ForEach(filteredStudents, id: \.studentId) { student in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(student.name)
+                                    .font(SWUTheme.Typography.headline)
+                                    .foregroundColor(SWUTheme.Colors.Professor.textPrimary)
+                                Text(student.studentId)
+                                    .font(SWUTheme.Typography.caption)
+                                    .foregroundColor(SWUTheme.Colors.Professor.textSecondary)
+                            }
+                            Spacer()
+                            // Major/Department badge
+                            Text(student.major)
+                                .font(SWUTheme.Typography.caption)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(SWUTheme.Colors.Professor.cardAccent)
+                                .cornerRadius(4)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+                .listStyle(PlainListStyle())
             }
-            .listStyle(PlainListStyle())
         }
         .background(SWUTheme.Colors.Professor.pageBackground.edgesIgnoringSafeArea(.all))
         .navigationTitle(course.courseCode)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button(action: {
+                    Task { await viewModel.fetchRoster() }
+                }) {
+                    Image(systemName: "arrow.clockwise")
+                }
+            }
+        }
+        .task {
+            await viewModel.fetchRoster()
+        }
         .sheet(isPresented: $showBroadcastSheet) {
             BroadcastSheet(course: course, message: $broadcastMessage, isPresented: $showBroadcastSheet)
         }

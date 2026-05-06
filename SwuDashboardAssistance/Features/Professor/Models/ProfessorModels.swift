@@ -22,8 +22,9 @@ public struct CourseSession: Identifiable, Codable, Equatable {
     public let startTime: Date
     public let endTime: Date
     public let enrolledStudents: Int
+    public let attendedToday: Int?
     
-    public init(id: String = UUID().uuidString, courseCode: String, courseName: String, room: String, startTime: Date, endTime: Date, enrolledStudents: Int) {
+    public init(id: String = UUID().uuidString, courseCode: String, courseName: String, room: String, startTime: Date, endTime: Date, enrolledStudents: Int, attendedToday: Int? = nil) {
         self.id = id
         self.courseCode = courseCode
         self.courseName = courseName
@@ -31,6 +32,7 @@ public struct CourseSession: Identifiable, Codable, Equatable {
         self.startTime = startTime
         self.endTime = endTime
         self.enrolledStudents = enrolledStudents
+        self.attendedToday = attendedToday
     }
 }
 

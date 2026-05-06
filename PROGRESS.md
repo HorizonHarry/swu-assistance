@@ -51,85 +51,48 @@
 ---
 
 ## Phase 6: Professor Mode & Attendance System 🟢 (Completed)
-
-- [x] Multi-role Authentication & Identity
-- Dual-Role Logic: Refactored AuthService and UserRepository to support both Student and Professor roles.
-- Professor Profiles: Implemented a new data layer for professors, including name, faculty, department, and teaching assignments.
-- Dynamic Routing: Updated ContentView to switch between MainNavigationIsland (Student) and ProfessorNavigationIsland (Professor) based on the authenticated session.
-
-- [x] Enhanced Professor Dashboard
-- Bento UI Architecture: Replicated the premium student dashboard aesthetic using a responsive ScrollView and Bento-box widgets.
-- Dynamic Widgets:
-  - Today's Classes: Real-time list of current and upcoming teaching sessions.
-  - Weekly Schedule: Interactive horizontal strip showing the weekly teaching load.
-  - Exam Calendar: Dedicated widget for tracking planned examination dates.
-  - Quick Actions: Integrated "Add New Class" functionality.
-
-- [x] "Classes" Management & Broadcast System
-- Navigation Extension: Added a dedicated Classes tab to the professor’s navigation dock.
-- Class Roster: Detailed view for every course taught, listing all enrolled students with search/filter readiness.
-- Broadcast Feature: Implemented a megaphone-triggered messaging system. Professors can now send immediate text notifications to all students in a specific class, integrated with the app's ToastCenter for success feedback.
-
-- [x] Advanced QR Attendance Scanner
-- UI Restructuring: Fixed top area overflow for modern iPhone displays (Safe Area optimization).
-- Ergonomic Layout: Moved the course selection dropdown directly below the scanner for one-handed operation.
-- Attendance Tracking & Architecture:
-  - Implemented `AttendanceViewModel` for **class-specific attendance separation**.
-  - Enlarged the recent attendance display box for better readability.
-  - Data sorting: Automatic sorting by **Student ID (Smallest number first)**.
-- Manual Check-in: Replaced simulator logic with a functional manual check-in sheet for professors.
-
-- [x] Privacy & Infrastructure
-- Permissions: Configured NSCameraUsageDescription in the project's Info.plist.
-- Data Models: Standardized `CourseSession` and `AttendanceRecord` to be **API-ready** with UUID mapping.
-- Professor Profile: Implemented a dedicated `ProfessorIdentityView` with Staff Card and logout functionality.
+- [x] **Multi-role Authentication**: ปรับปรุง `AuthService` ให้รองรับทั้งบทบาทนิสิต (Student) และอาจารย์ (Professor)
+- [x] **Professor Navigation**: สร้าง `ProfessorNavigationIsland` และระบบ Dynamic Routing ตาม Session
+- [x] **Professor Dashboard**: ออกแบบ Bento UI สำหรับอาจารย์ (ตารางสอนวันนี้, ตารางสอนรายสัปดาห์, ปฏิทินสอบ)
+- [x] **Classes Management**: ระบบดูรายชื่อนิสิตในคลาส (Class Roster) และระบบส่งข้อความประกาศ (Broadcast Message)
+- [x] **Advanced Attendance Scanner**:
+  - [x] ปรับปรุง UI Scanner รองรับ iPhone รุ่นใหม่ (Dynamic Island/Notch)
+  - [x] พัฒนา `QRScannerLogic` เชื่อมต่อกล้องจริง (Live Camera Preview)
+  - [x] ระบบตรวจจับ QR Code อัตโนมัติพร้อมระบบสั่น (Haptic Feedback)
+  - [x] ระบบ Manual Check-in สำหรับกรณีที่ไม่สามารถสแกนได้
+  - [x] หน้าแสดงรายการเช็คชื่อแบบขยายเต็มจอ (Infinitely Scrollable Content)
+- [x] **Professor Identity**: หน้าโปรไฟล์อาจารย์พร้อม Staff Card ดีไซน์ Premium และปุ่ม Logout
+- [x] **Privacy & Infrastructure**:
+  - [x] ตั้งค่า `NSCameraUsageDescription` ใน Info.plist
+  - [x] ปรับปรุง Data Models (`AttendanceRecord`) ให้รองรับ UUID Mapping (API-Ready)
 
 ---
 
-## Phase 7: Backend Integration & Live Data 🚀 (Planned)
-
-1. **API Service Layer**
-- Implement `APIService` to handle networking calls using `Combine` or `Async/Await`.
-- Define endpoint endpoints for `POST /attendance` and `GET /roster/{courseId}`.
-
-2. **Persistence & Synchronization**
-- Integrate a database (Firebase/Supabase or REST API).
-- Implement offline caching for attendance scans to ensure data isn't lost during poor connectivity.
-
-3. **Live Student Updates**
-- Connect the Student App to receive real-time notifications when a Professor broadcasts a message or records attendance.
+## Phase 7: Supabase Backend Integration 🟢 (Completed)
+- [x] **API Infrastructure**: สร้าง `APIConfig.swift` และ `Supabase.swift` สำหรับ Supabase client
+- [x] **Database Schema**:
+  - `profiles`: เก็บข้อมูลผู้ใช้ (Student/Professor) พร้อม `student_id` (string) และ `id` (uuid)
+  - `attendance_records`: เก็บประวัติการเช็คชื่อ (`course_id`, `student_id`, `check_in_time`, `class_date`, `status`)
+  - `courses`: รายวิชา พร้อม `enrollments(count)` join
+  - `enrollments`: ความสัมพันธ์ระหว่างนิสิตและรายวิชา
+- [x] **Real-time Attendance Persistence**:
+  - เช็คชื่อจากแอป → INSERT เข้า `attendance_records` จริง
+  - เปิด Scanner ใหม่ → FETCH จาก `attendance_records` ด้วย `class_date` filter
+  - ข้อมูลคงอยู่ข้ามการปิด-เปิดแอป
+- [x] **Date-Aware Fetching**: ใช้คอลัมน์ `class_date` (type: date) แทน timestamp range — แม่นยำกว่า timezone-safe
+- [x] **Student UUID Resolution**: แปลง academic ID (เช่น `co66130010001`) → profile UUID ก่อน INSERT
+- [x] **Attendance Count on Dashboard/Classes**: ดึงจำนวนนิสิตที่เช็คชื่อวันนี้จริงจาก DB แสดงบน Dashboard และ Classes list
+- [x] **Student Attendance History**: นิสิตดูประวัติการเช็คชื่อตัวเองได้ใน Identity tab
+- [x] **SupabaseDataService**: สร้าง service layer สำหรับ production data fetching
+- [x] **RLS Fix**: `fix_attendance_rls.sql` — ปิด Row Level Security เพื่อให้ anon key เข้าถึงได้ (ก่อนผูก Supabase Auth)
+- [x] **Error Handling**: แสดง error message จริงจาก Supabase ใน Toast แทนข้อความทั่วไป
 
 ---
 
-### UI Color System
-
-- Primary Blue: #3B5BDB
-- Dark Navy: #1B2A6B
-- Page Background: #F0F4FF
-- Card Background (default): #FFFFFF
-- Card Background (accent/tinted): #EBF1FF
-- Card Border: #D4DCF7
-- Tinted Border: #C2D0F8
-
-- Text Primary: #1B2A6B
-- Text Secondary: #6B7CB5
-- Text On Blue (light): #EBF1FF
-- Text On Blue (muted): #93B8FF
-- Text On Blue (subtle): #C2D0F8
-
-- Announcement Banner: background #3B5BDB, title #FFFFFF, tag #93B8FF, description #C2D0F8
-- Badge / Pill (active state): background #3B5BDB, text #EBF1FF
-- Badge / Pill (soft state): background #EBF1FF, text #3B5BDB
-- Dark Card (e.g. Activity): background #1B2A6B, label #93B8FF
-- Tab Bar Active: background #3B5BDB, icon #FFFFFF
-- Tab Bar Inactive: icon #B0BAD9
-- Accent Link / Label: #3B5BDB
-- Notification Dot: background #3B5BDB, border #F0F4FF
-
-- Class Bar Colors:
-  - Primary subject: #3B5BDB
-  - Secondary subject: #7C3AED
-- Secondary Badge (purple): background #F0EBFF, text #7C3AED
-
-- Border Radius: 14px (cards), 12px (list items), 20px (pills/badges), 10px (icon boxes)
-- Font Weight: 700 (headings/numbers), 600 (names/labels), 500 (buttons), 400 (body/time)
+## Phase 8: Supabase Auth & Polish 🔲 (Next)
+- [ ] **Real Supabase Auth**: เชื่อมต่อ Login กับ Supabase Auth (Email/Password) แทน Mock
+- [ ] **RLS Policies**: เปิด RLS คืนและตั้ง policy ที่เหมาะสมหลังผูก Supabase Auth
+- [ ] **Real-time Sync**: ใช้ Supabase Realtime subscription อัปเดตหน้า Scanner อัตโนมัติเมื่อมีการสแกน
+- [ ] **Export**: Export รายชื่อเช็คชื่อเป็น PDF/CSV
+- [ ] **Future Date Guard**: ป้องกันการเช็คชื่อล่วงหน้า (validate ไม่ให้เลือกวันในอนาคต)
+- [ ] **Offline Queue**: Queue การเช็คชื่อขณะออฟไลน์ แล้ว sync เมื่อมีสัญญาณ

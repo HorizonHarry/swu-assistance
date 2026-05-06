@@ -34,6 +34,8 @@ public struct IdentityView: View {
                     bookingsSection
 
                     applicationsSection
+                    
+                    attendanceSection
 
                     favoritesSection
 
@@ -50,10 +52,10 @@ public struct IdentityView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .withAmbientBackground()
         .task {
-            await viewModel.loadAll()
+            await viewModel.loadAll(studentId: authViewModel.currentStudent?.studentId)
         }
         .refreshable {
-            await viewModel.loadAll()
+            await viewModel.loadAll(studentId: authViewModel.currentStudent?.studentId)
         }
         .alert("ออกจากระบบ?", isPresented: $showLogoutAlert) {
             Button("ยกเลิก", role: .cancel) {}
@@ -243,6 +245,46 @@ public struct IdentityView: View {
                 VStack(spacing: 10) {
                     ForEach(viewModel.myApplications) { application in
                         ApplicationRowView(application: application)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - Attendance
+    
+    private var attendanceSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionHeader(title: "Attendance History", count: viewModel.myAttendance.count, systemImage: "checkmark.seal.fill")
+            
+            if viewModel.isLoadingAttendance && viewModel.myAttendance.isEmpty {
+                ProgressView().frame(maxWidth: .infinity, minHeight: 80)
+            } else if viewModel.myAttendance.isEmpty {
+                emptyRow(message: "ยังไม่มีประวัติการเช็คชื่อ")
+            } else {
+                VStack(spacing: 10) {
+                    ForEach(viewModel.myAttendance) { record in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("เช็คชื่อสำเร็จ") // We'd ideally have the course name here
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundColor(SWUTheme.Colors.foreground)
+                                
+                                Text(record.timestamp.formatted(date: .abbreviated, time: .shortened))
+                                    .font(.caption)
+                                    .foregroundColor(SWUTheme.Colors.mutedForeground)
+                            }
+                            Spacer()
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(SWUTheme.Colors.success)
+                        }
+                        .padding(14)
+                        .background(SWUTheme.Colors.card)
+                        .cornerRadius(SWUTheme.Layout.radius)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: SWUTheme.Layout.radius)
+                                .stroke(SWUTheme.Colors.border, lineWidth: 1)
+                        )
                     }
                 }
             }

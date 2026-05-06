@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct ProfessorDashboardView: View {
     @EnvironmentObject var authViewModel: AuthViewModel
+    @StateObject private var dashboardViewModel = ProfessorDashboardViewModel()
     
     public init() {}
     
@@ -44,22 +45,27 @@ public struct ProfessorDashboardView: View {
                         .padding(.horizontal, SWUTheme.Spacing.md)
                     
                     VStack(spacing: SWUTheme.Spacing.md) {
-                        ClassWidget(
-                            courseCode: "SWU101",
-                            courseName: "การใช้ชีวิตในมหาวิทยาลัย",
-                            time: "09:30 - 12:30",
-                            room: "ห้องประชุมใหญ่",
-                            students: 120,
-                            isActive: true
-                        )
-                        ClassWidget(
-                            courseCode: "CS201",
-                            courseName: "โครงสร้างข้อมูล",
-                            time: "13:30 - 16:30",
-                            room: "ห้อง 405",
-                            students: 45,
-                            isActive: false
-                        )
+                        if dashboardViewModel.isLoading {
+                            ProgressView()
+                                .padding()
+                        } else if dashboardViewModel.todayClasses.isEmpty {
+                            Text("ไม่มีคลาสเรียนวันนี้")
+                                .font(SWUTheme.Typography.caption)
+                                .foregroundColor(.secondary)
+                                .padding()
+                        } else {
+                            ForEach(dashboardViewModel.todayClasses) { course in
+                                ClassWidget(
+                                    courseCode: course.courseCode,
+                                    courseName: course.courseName,
+                                    time: "09:30 - 12:30", // Placeholder for now
+                                    room: course.room,
+                                    students: course.enrolledStudents,
+                                    attended: course.attendedToday,
+                                    isActive: false // Could be calculated based on current time
+                                )
+                            }
+                        }
                     }
                     .padding(.horizontal, SWUTheme.Spacing.md)
                 }
@@ -166,6 +172,7 @@ struct ClassWidget: View {
     let time: String
     let room: String
     let students: Int
+    let attended: Int?
     let isActive: Bool
     
     var body: some View {
@@ -187,13 +194,25 @@ struct ClassWidget: View {
                     
                     Spacer()
                     
-                    HStack(spacing: 4) {
-                        Image(systemName: "person.2.fill")
-                            .font(.system(size: 10))
-                        Text("\(students)")
-                            .font(SWUTheme.Typography.caption)
+                    HStack(spacing: 8) {
+                        if let attended = attended {
+                            HStack(spacing: 4) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.system(size: 10))
+                                Text("\(attended)")
+                                    .font(SWUTheme.Typography.captionBold)
+                            }
+                            .foregroundColor(SWUTheme.Colors.success)
+                        }
+                        
+                        HStack(spacing: 4) {
+                            Image(systemName: "person.2.fill")
+                                .font(.system(size: 10))
+                            Text("\(students)")
+                                .font(SWUTheme.Typography.caption)
+                        }
+                        .foregroundColor(SWUTheme.Colors.Professor.textSecondary)
                     }
-                    .foregroundColor(SWUTheme.Colors.Professor.textSecondary)
                 }
                 
                 Text(courseName)

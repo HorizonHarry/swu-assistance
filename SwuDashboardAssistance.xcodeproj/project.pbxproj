@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		677D19842FAAA8B20036E215 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 677D19832FAAA8B20036E215 /* Auth */; };
+		677D19862FAAA8B20036E215 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 677D19852FAAA8B20036E215 /* Functions */; };
+		677D19882FAAA8B20036E215 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 677D19872FAAA8B20036E215 /* PostgREST */; };
+		677D198A2FAAA8B20036E215 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 677D19892FAAA8B20036E215 /* Realtime */; };
+		677D198C2FAAA8B20036E215 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 677D198B2FAAA8B20036E215 /* Storage */; };
+		677D198E2FAAA8B20036E215 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 677D198D2FAAA8B20036E215 /* Supabase */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		C5A22EF72F93B58D00411808 /* SwuDashboardAssistance.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwuDashboardAssistance.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,16 +32,30 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				677D19882FAAA8B20036E215 /* PostgREST in Frameworks */,
+				677D19862FAAA8B20036E215 /* Functions in Frameworks */,
+				677D198E2FAAA8B20036E215 /* Supabase in Frameworks */,
+				677D19842FAAA8B20036E215 /* Auth in Frameworks */,
+				677D198C2FAAA8B20036E215 /* Storage in Frameworks */,
+				677D198A2FAAA8B20036E215 /* Realtime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		677D19822FAAA8B20036E215 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		C5A22EEE2F93B58D00411808 = {
 			isa = PBXGroup;
 			children = (
 				C5A22EF92F93B58D00411808 /* SwuDashboardAssistance */,
+				677D19822FAAA8B20036E215 /* Frameworks */,
 				C5A22EF82F93B58D00411808 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,6 +88,12 @@
 			);
 			name = SwuDashboardAssistance;
 			packageProductDependencies = (
+				677D19832FAAA8B20036E215 /* Auth */,
+				677D19852FAAA8B20036E215 /* Functions */,
+				677D19872FAAA8B20036E215 /* PostgREST */,
+				677D19892FAAA8B20036E215 /* Realtime */,
+				677D198B2FAAA8B20036E215 /* Storage */,
+				677D198D2FAAA8B20036E215 /* Supabase */,
 			);
 			productName = SwuDashboardAssistance;
 			productReference = C5A22EF72F93B58D00411808 /* SwuDashboardAssistance.app */;
@@ -94,6 +123,9 @@
 			);
 			mainGroup = C5A22EEE2F93B58D00411808;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C5A22EF82F93B58D00411808 /* Products */;
 			projectDirPath = "";
@@ -332,6 +364,50 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase-community/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		677D19832FAAA8B20036E215 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		677D19852FAAA8B20036E215 /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		677D19872FAAA8B20036E215 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		677D19892FAAA8B20036E215 /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		677D198B2FAAA8B20036E215 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+		677D198D2FAAA8B20036E215 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 677D197A2FAAA6030036E215 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C5A22EEF2F93B58D00411808 /* Project object */;
 }
